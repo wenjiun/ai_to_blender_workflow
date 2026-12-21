@@ -1,0 +1,13 @@
+Using the robot in the attached reference image, create a clean flat orthographic 2D character turnaround sheet arranged horizontally across four strictly equal-width vertical quarters. Preserve the exact robot design, head/helmet shape, visor/eyes, armor plating, joints, backpack/accessories, color palette, decals, and proportions from the reference image—do not redesign or simplify key features.
+
+Canvas and layout rules:
+- Solid flat light-gray background (or transparent background if supported). No text, no labels, no panel numbers, no dividing lines, no borders, no grid lines, and no floor shadows.
+- Zero perspective distortion (pure orthographic projection) and flat even studio lighting with crisp dark-gray linework and clean cel-shaded surfaces.
+- Four full-body views of the exact same robot at identical scale, each centered horizontally inside its own strictly equal quarter with generous clear padding on left, right, top, and bottom so splitting the image into four equal vertical slices will not crop any arm, hand, foot, shoulder armor, or backpack.
+- Lock exact horizontal alignment across all four figures for: top of head, eyes/visor, shoulders, elbows, waist/hips, knees, ankles, and flat boot soles resting on one level horizontal baseline.
+
+Exact left-to-right panel order:
+1. Far-left quarter (Front): straight-on front view facing directly toward the viewer in a symmetrical relaxed A-pose, arms angled slightly away from the torso, feet hip-width apart.
+2. Center-left quarter (Right Side Profile): exact 90-degree side profile where the robot's face/front points toward the RIGHT edge of the image and its back/backpack sits on the LEFT.
+3. Center-right quarter (Left Side Profile): exact 90-degree side profile where the robot's face/front points toward the LEFT edge of the image and its back/backpack sits on the RIGHT.
+4. Far-right quarter (Back): straight-on back view facing directly away from the viewer, matching the front A-pose and showing consistent back armor, joints, and backpack details inferred coherently from the reference.

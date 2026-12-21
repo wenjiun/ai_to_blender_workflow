@@ -1,0 +1,76 @@
+You are generating character data and procedural Blender Python geometry for my existing reusable humanoid robot pipeline (Blender 4.5.1 LTS, forward-compatible with Blender 5.x). Inspect the attached 4-panel orthographic turnaround.png carefully, measure the robot's proportions and silhouette from the image, and output a ready-to-use `spec.json` and `model.py`.
+
+## Run Parameters (edit before sending)
+- bot_name: iron_giant
+- material_prefix: IronGiant
+- height_m: 10.0
+- turnaround_file: turnaround.png
+
+## Pipeline Architecture & World Rules
+My folder layout is:
+- `core/mesh_helpers.py` (shared helpers, do NOT rewrite)
+- `core/rig_humanoid.py` (reads `spec["joints"]` + `obj["bone"]`, validates Unity Humanoid rules, do NOT rewrite)
+- `core/pipeline.py` (slices `turnaround.png`, calls `build(spec, coll)`, rigs, validates, renders, saves `.blend`, exports Unity FBX)
+- `bots/<bot_name>/` holds `turnaround.png`, `spec.json`, and `model.py`
+
+World conventions (Blender Z-up):
+- Character stands centered at X = 0, Y = 0, soles resting strictly on Z = 0.0, crown at Z = height_m (normalized `0.0` at soles to `1.0` at crown).
+- Character faces `-Y` (Blender Front / Numpad 1). `+Y` is the back (backpack/thrusters go at `+Y`, visor/chest accents/buckle/knee pads go at `-Y`).
+- `+X` is the robot's LEFT side (`.L` bones). `-X` is the robot's RIGHT side (`.R` bones).
+- Panel order mapping in `spec["panels"]`:
+  - `front`: faces viewer
+  - `side_right`: robot's face/front points toward the RIGHT edge of its panel (camera at -X)
+  - `side_left`: robot's face/front points toward the LEFT edge of its panel (camera at +X)
+  - `back`: faces away from viewer
+  Inspect the attached image left-to-right and set `"panels"` to match its actual order (usually `"front,side_right,side_left,back"`, or `"front,side_left,side_right,back"` if swapped). Also warn me if any panel appears cropped or misaligned.
+
+## Step 1: Measure Proportions from `turnaround.png`
+Measure vertically from boot soles (`0.000`) to top of head/helmet (`1.000`, excluding tall thin antennae if measuring helmet crown—put antennae above `head_top_z` or include them inside `head` height and note which you chose):
+- Vertical landmarks: `hips_z` (crotch/hip pivot), `spine_z` (lower waist/belt), `chest_z` (bottom of rib/chest armor), `neck_z` (top of torso/base of neck), `head_base_z` (top of neck/chin pivot), `head_top_z` (`1.000`).
+- Lateral/depth landmarks for the robot's LEFT half (`+X`, positive X values; `rig_humanoid.py` mirrors X by `-1.0` for `.R`):
+  - `shoulder_root`, `shoulder`, `elbow`, `wrist` as `[x, y, z]` normalized to `height`
+  - `hand_tip_offset` as `[dx, dy, dz]` **relative offset from `wrist`** (not world coordinates!)
+  - `hip`, `knee`, `ankle`, `toe` as `[x, y, z]` normalized to `height` (`toe` IS an absolute normalized coordinate at the front of the boot, NOT an offset from `ankle`!)
+- Estimate body segment widths (`rx`), front-to-back depths (`ry`) from the side profiles, armor shape (rounded ellipse `p=2.0` vs boxy `p=3.2–4.5`), backpack/wings/shoulder armor dimensions, and whether the robot is symmetrical or has left/right asymmetry (keep any asymmetrical gear on the actual `.L` or `.R` side—do NOT mirror it).
+- Sample key colors and convert them from **sRGB to linear RGB** (`0.0–1.0`, approx `c ** 2.2` per channel) for Blender's Principled BSDF `palette`.
+
+## Exact `spec.json` Schema
+Output valid JSON containing all of these keys (no comments or trailing commas):
+```json
+{
+  "name": "<bot_name>",
+  "material_prefix": "<material_prefix>",
+  "height": <height_m>,
+  "offset": 1.5,
+  "turnaround": "turnaround.png",
+  "panels": "front,side_right,side_left,back",
+  "renders_out": "renders/<bot_name>",
+  "blend_out": "out/<bot_name>.blend",
+  "export_fbx": "out/<bot_name>.fbx",
+  "palette": {
+    "primary": [r, g, b],
+    "secondary": [r, g, b],
+    "joint": [r, g, b],
+    "trim": [r, g, b],
+    "accent": [r, g, b],
+    "visor": [r, g, b],
+    "eye_glow": [r, g, b]
+  },
+  "joints": {
+    "hips_z": float,
+    "spine_z": float,
+    "chest_z": float,
+    "neck_z": float,
+    "head_base_z": float,
+    "head_top_z": 1.000,
+    "shoulder_root": [x, y, z],
+    "shoulder": [x, y, z],
+    "elbow": [x, y, z],
+    "wrist": [x, y, z],
+    "hand_tip_offset": [dx, dy, dz],
+    "hip": [x, y, z],
+    "knee": [x, y, z],
+    "ankle": [x, y, z],
+    "toe": [x, y, z]
+  }
+}

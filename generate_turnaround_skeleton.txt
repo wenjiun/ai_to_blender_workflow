@@ -1,0 +1,20 @@
+Using the skeleton warrior in the attached reference image, create a clean flat orthographic 2D character turnaround sheet arranged horizontally across four strictly equal-width vertical quarters. Preserve the exact character design, bone anatomy, horned helmet, glowing cyan eyes, weathered rusted dark-iron armor, brown leather straps and buckles, color palette, rivets/battle scratches, and proportions from the reference image—do not redesign, add sci-fi parts, or simplify key features.
+
+Character details to preserve accurately:
+- Head: open-faced dark weathered iron helmet with a central vertical nasal ridge, riveted brow band, cheek guards, and two curved upward bone-colored horns; grinning aged-ivory skull with visible teeth, nasal cavity, and glowing cyan eyes strictly contained inside dark hollow sockets (no lens flare or ambient glow bleeding onto the helmet or background).
+- Torso & waist: partial weathered iron cuirass covering only the upper chest, leaving the lower ribcage, lumbar spine, and skeletal pelvis clearly exposed; brown leather belt with a centered rectangular metal buckle and symmetrical multi-plate riveted iron hip tassets on each side.
+- Arms: bare bone upper arms, elbows, and bare skeletal hands/fingers (no gauntlets), paired with layered iron pauldrons on both shoulders and weathered iron forearm vambraces/bracers with leather straps.
+- Legs & feet: bare bone femurs (thigh bones), dark iron greaves with integrated rounded knee guards fastened with brown leather straps/buckles, and pointed segmented iron sabatons/boots.
+- Exclude all dungeon environment elements, stone steps, torches, fire, fog, embers, loose ground bones, wooden shields, weapons, capes, backpacks, and watermarks.
+
+Canvas and layout rules:
+- Solid flat light-gray background (or transparent background if supported), showing cleanly through all open skeletal gaps (between ribs, inside pelvis openings, between legs, and between arms and torso). No text, no labels, no panel numbers, no dividing lines, no borders, no grid lines, and no floor shadows.
+- Zero perspective distortion (pure orthographic projection) and flat even studio lighting with crisp dark-gray linework and clean cel-shaded surfaces (preserving rust patches, scratches, and weathered bone shading as flat cel-shaded details).
+- Four full-body views of the exact same skeleton warrior at identical scale, each centered horizontally inside its own strictly equal quarter with generous clear padding on left, right, top, and bottom so splitting the image into four equal vertical slices will not crop any horn tip, shoulder pauldron, arm, skeletal hand, or boot.
+- Straighten the character out of the reference's slightly hunched, angled stance into a level upright neutral posture. Lock exact horizontal alignment across all four figures for: tips of helmet horns, top of helmet dome, glowing eye sockets, shoulders/pauldrons, elbows, belt/pelvis, knees, ankles, and flat armored sabaton soles resting on one level horizontal baseline.
+
+Exact left-to-right panel order:
+1. Far-left quarter (Front): straight-on front view facing directly toward the viewer in a symmetrical relaxed A-pose, bare skeletal arms angled slightly away from the torso, palms facing inward, feet hip-width apart and pointing forward.
+2. Center-left quarter (Right Side Profile): exact 90-degree side profile where the skeleton's face/front points toward the RIGHT edge of the image and its back/spine sits on the LEFT.
+3. Center-right quarter (Left Side Profile): exact 90-degree side profile where the skeleton's face/front points toward the LEFT edge of the image and its back/spine sits on the RIGHT.
+4. Far-right quarter (Back): straight-on back view facing directly away from the viewer, matching the front A-pose and showing consistent rear helmet plating, back of the skull and cervical spine, weathered rear upper cuirass leaving the lower ribcage and spine exposed, rear leather belt and straps/buckles fastening the vambraces and greaves, rear hip tassets, exposed pelvis/femurs, and no cloak, backpack, or weapon.

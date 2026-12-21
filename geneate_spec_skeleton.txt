@@ -1,0 +1,88 @@
+You are generating character data and procedural Blender Python geometry for my existing reusable humanoid character pipeline (Blender 4.5.1 LTS, forward-compatible with Blender 5.x). Inspect the attached 4-panel orthographic turnaround.png carefully, measure the skeleton warrior's proportions and silhouette from the image, and output a ready-to-use `spec.json` and `model.py`.
+
+## Run Parameters (edit before sending)
+- bot_name: skeleton_warrior
+- material_prefix: SkeletonWarrior
+- height_m: 1.85
+- turnaround_file: turnaround.png
+
+## Pipeline Architecture & World Rules
+My folder layout is:
+- `core/mesh_helpers.py` (shared helpers, do NOT rewrite)
+- `core/rig_humanoid.py` (reads `spec["joints"]` + `obj["bone"]`, validates Unity Humanoid rules, do NOT rewrite)
+- `core/pipeline.py` (slices `turnaround.png`, calls `build(spec, coll)`, rigs, validates, renders, saves `.blend`, exports Unity FBX)
+- `bots/<bot_name>/` holds `turnaround.png`, `spec.json`, and `model.py`
+
+World conventions (Blender Z-up):
+- Character stands centered at X = 0, Y = 0, flat sabaton soles resting strictly on Z = 0.0, helmet dome crown at Z = height_m (`head_top_z = 1.000`). Let the curved helmet horns extend naturally above `1.000` (measure their tip height relative to the dome crown) and parent them to the head bone so Unity's Humanoid Head bone stays anatomically proportioned.
+- Character faces `-Y` (Blender Front / Numpad 1). `+Y` is the back (rear helmet dome, back of skull/cervical spine, rear upper cuirass/backplate, exposed lumbar spine/ribcage, rear belt/tassets, and rear greave leather straps go at `+Y`; face/jaw/eye sockets, chest cuirass ridge, belt buckle, and knee guards go at `-Y`).
+- `+X` is the character's LEFT side (`.L` bones). `-X` is the character's RIGHT side (`.R` bones).
+- Panel order mapping in `spec["panels"]`:
+  - `front`: faces viewer
+  - `side_right`: face/front points toward the RIGHT edge of its panel (camera at -X)
+  - `side_left`: face/front points toward the LEFT edge of its panel (camera at +X)
+  - `back`: faces away from viewer
+  Inspect the attached image left-to-right and set `"panels"` to match its actual order (`"front,side_right,side_left,back"` for standard sheets). Ignore the small watermark in the bottom-right corner of the `back` panel when measuring bounds or sampling background colors, and warn me if any panel appears cropped or misaligned.
+
+## Step 1: Measure Proportions from `turnaround.png`
+Measure vertically from flat sabaton soles (`0.000`) to the **helmet dome crown** (`1.000`), and record horn tip height above `1.000` separately in a brief comment outside the JSON (for `model.py`):
+- Vertical landmarks: `hips_z` (hip/pelvic pivot), `spine_z` (leather waist belt / lower lumbar spine), `chest_z` (bottom edge of the upper iron cuirass where the exposed ribcage begins), `neck_z` (base of cervical spine/collar), `head_base_z` (top of neck / jaw hinge), `head_top_z` (`1.000` at helmet dome crown).
+- Lateral/depth landmarks for the character's LEFT half (`+X`, positive X values; `rig_humanoid.py` mirrors X by `-1.0` for `.R`):
+  - `shoulder_root`, `shoulder`, `elbow`, `wrist` as `[x, y, z]` normalized to `height` (read lateral spacing from Front/Back A-pose panels, since Side panels hang arms vertically over the tassets).
+  - `hand_tip_offset` as `[dx, dy, dz]` **relative offset from `wrist`** (not world coordinates!).
+  - `hip`, `knee`, `ankle`, `toe` as `[x, y, z]` normalized to `height` (`toe` IS an absolute normalized coordinate at the front tip of the sabaton, NOT an offset from `ankle`!).
+- Estimate segment widths (`rx`) and front-to-back depths (`ry`) from the side profiles. Favor **organic/curved geometry and hollow silhouettes** rather than boxy robot blocks (`p=2.0` rounded shells, curved sweeps for ribs and horns, tapered bone cylinders with flared condyle ends):
+  - **Head/helmet:** Open-faced weathered dark-iron helmet with central vertical ridge, riveted brow band, cheek guards, and two curved upward ivory horns; aged ivory skull with upper/lower teeth, nasal cavity, recessed dark hollow eye sockets, and small cyan glowing eyes.
+  - **Exposed torso & waist (do NOT seal solid):** Partial upper chest cuirass and upper backplate leaving the curved lower ribcage, lumbar spine, and iliac pelvis (with open pelvic ring/foramina) visibly hollow. Brown leather waist belt (front buckle slightly angled/asymmetrical if matching reference, or cleanly mirrored) and symmetrical multi-plate (3–4 tier) riveted iron side tassets leaving front/back pelvis exposed.
+  - **Arms:** Layered 3-tier iron pauldrons on both shoulders, bare humerus upper bones, bare elbows, tapered iron forearm vambraces with leather straps, and bare skeletal hands with separated palm bones and fingers (no solid mittens or gauntlets).
+  - **Legs & feet:** Bare femur bones, exposed rear knee joints behind rounded iron knee guards, dark weathered iron greaves with two rear leather buckle straps, and pointed segmented iron sabatons/boots.
+  - No backpack, cloak, shields, weapons, or dungeon props.
+- Sample key colors and convert them from **sRGB to linear RGB** (`0.0–1.0`, approx `c ** 2.2` per channel) for Blender's Principled BSDF `palette`, mapped onto the existing 7 keys:
+  - `primary`: weathered dark-iron armor base
+  - `secondary`: aged ivory bone
+  - `joint`: darker shaded bone / recessed iron under-plates
+  - `trim`: dark riveted iron edges / rust-tinted trim
+  - `accent`: matte brown leather belt & straps
+  - `visor`: near-black matte inner eye socket / nasal cavity
+  - `eye_glow`: bright cyan eye emissive color
+
+## Exact `spec.json` Schema
+Output valid JSON containing all of these keys (no comments or trailing commas):
+```json
+{
+  "name": "<bot_name>",
+  "material_prefix": "<material_prefix>",
+  "height": <height_m>,
+  "offset": 1.5,
+  "turnaround": "turnaround.png",
+  "panels": "front,side_right,side_left,back",
+  "renders_out": "renders/<bot_name>",
+  "blend_out": "out/<bot_name>.blend",
+  "export_fbx": "out/<bot_name>.fbx",
+  "palette": {
+    "primary": [r, g, b],
+    "secondary": [r, g, b],
+    "joint": [r, g, b],
+    "trim": [r, g, b],
+    "accent": [r, g, b],
+    "visor": [r, g, b],
+    "eye_glow": [r, g, b]
+  },
+  "joints": {
+    "hips_z": float,
+    "spine_z": float,
+    "chest_z": float,
+    "neck_z": float,
+    "head_base_z": float,
+    "head_top_z": 1.000,
+    "shoulder_root": [x, y, z],
+    "shoulder": [x, y, z],
+    "elbow": [x, y, z],
+    "wrist": [x, y, z],
+    "hand_tip_offset": [dx, dy, dz],
+    "hip": [x, y, z],
+    "knee": [x, y, z],
+    "ankle": [x, y, z],
+    "toe": [x, y, z]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "classical_bot",
+  "material_prefix": "ClassicalBot",
+  "height": 1.5,
+  "offset": 1.5,
+  "turnaround": "turnaround.png",
+  "panels": "front,side_right,side_left,back",
+  "renders_out": "renders/classical_bot",
+  "blend_out": "out/classical_bot.blend",
+  "export_fbx": "out/classical_bot.fbx",
+  "palette": {
+    "primary": [0.190, 0.275, 0.215],
+    "secondary": [0.470, 0.050, 0.040],
+    "joint": [0.075, 0.075, 0.075],
+    "trim": [0.380, 0.450, 0.400],
+    "accent": [0.120, 0.150, 0.130],
+    "visor": [0.820, 0.380, 0.060],
+    "eye_glow": [0.950, 0.690, 0.130]
+  },
+  "joints": {
+    "hips_z": 0.335,
+    "spine_z": 0.375,
+    "chest_z": 0.535,
+    "neck_z": 0.735,
+    "head_base_z": 0.765,
+    "head_top_z": 1.000,
+    "shoulder_root": [0.145, 0.000, 0.700],
+    "shoulder": [0.245, 0.000, 0.700],
+    "elbow": [0.250, 0.000, 0.515],
+    "wrist": [0.252, 0.000, 0.345],
+    "hand_tip_offset": [0.000, 0.000, -0.085],
+    "hip": [0.135, 0.000, 0.335],
+    "knee": [0.135, 0.000, 0.185],
+    "ankle": [0.135, 0.000, 0.060],
+    "toe": [0.135, -0.120, 0.000]
+  }
+}

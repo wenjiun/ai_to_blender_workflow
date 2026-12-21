@@ -1,0 +1,37 @@
+{
+  "name": "iron_giant",
+  "material_prefix": "IronGiant",
+  "height": 2.0,
+  "offset": 1.5,
+  "turnaround": "turnaround.png",
+  "panels": "front,side_right,side_left,back",
+  "renders_out": "renders/iron_giant",
+  "blend_out": "out/iron_giant.blend",
+  "export_fbx": "out/iron_giant.fbx",
+  "palette": {
+    "primary": [0.242, 0.251, 0.259],
+    "secondary": [0.139, 0.145, 0.151],
+    "joint": [0.041, 0.045, 0.048],
+    "trim": [0.330, 0.340, 0.353],
+    "accent": [0.015, 0.017, 0.019],
+    "visor": [0.007, 0.008, 0.009],
+    "eye_glow": [0.965, 0.933, 0.694]
+  },
+  "joints": {
+    "hips_z": 0.485,
+    "spine_z": 0.562,
+    "chest_z": 0.638,
+    "neck_z": 0.842,
+    "head_base_z": 0.878,
+    "head_top_z": 1.000,
+    "shoulder_root": [0.128, 0.000, 0.775],
+    "shoulder": [0.168, 0.000, 0.768],
+    "elbow": [0.180, 0.005, 0.605],
+    "wrist": [0.194, -0.005, 0.455],
+    "hand_tip_offset": [-0.009, -0.003, -0.107],
+    "hip": [0.090, 0.000, 0.485],
+    "knee": [0.090, 0.005, 0.345],
+    "ankle": [0.090, 0.005, 0.060],
+    "toe": [0.090, -0.110, 0.018]
+  }
+}

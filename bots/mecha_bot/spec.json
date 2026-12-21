@@ -1,0 +1,37 @@
+{
+  "name": "heavy_bot",
+  "material_prefix": "HeavyBot",
+  "height": 1.95,
+  "offset": 1.5,
+  "turnaround": "turnaround.png",
+  "panels": "front,side_right,side_left,back",
+  "renders_out": "renders/heavy_bot",
+  "blend_out": "out/heavy_bot.blend",
+  "export_fbx": "out/heavy_bot.fbx",
+  "palette": {
+    "primary": [0.793, 0.813, 0.793],
+    "secondary": [0.148, 0.112, 0.087],
+    "joint": [0.093, 0.099, 0.112],
+    "trim": [0.681, 0.515, 0.199],
+    "accent": [0.036, 0.082, 0.375],
+    "visor": [0.009, 0.011, 0.018],
+    "eye_glow": [0.18, 0.48, 0.85]
+  },
+  "joints": {
+    "hips_z": 0.545,
+    "spine_z": 0.615,
+    "chest_z": 0.68,
+    "neck_z": 0.845,
+    "head_base_z": 0.88,
+    "head_top_z": 1.0,
+    "shoulder_root": [0.068, 0.005, 0.822],
+    "shoulder": [0.13, 0.005, 0.808],
+    "elbow": [0.165, 0.015, 0.655],
+    "wrist": [0.205, -0.022, 0.495],
+    "hand_tip_offset": [-0.005, -0.006, -0.078],
+    "hip": [0.056, 0.0, 0.545],
+    "knee": [0.088, -0.008, 0.305],
+    "ankle": [0.128, 0.018, 0.065],
+    "toe": [0.142, -0.085, 0.012]
+  }
+}
