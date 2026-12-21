@@ -1,9 +1,9 @@
 You are generating character data and procedural Blender Python geometry for my existing reusable humanoid robot pipeline (Blender 4.5.1 LTS, forward-compatible with Blender 5.x). Inspect the attached 4-panel orthographic turnaround.png carefully, measure the robot's proportions and silhouette from the image, and output a ready-to-use `spec.json` and `model.py`.
 
 ## Run Parameters (edit before sending)
-- bot_name: iron_giant
-- material_prefix: IronGiant
-- height_m: 10.0
+- bot_name: explorer_bot
+- material_prefix: ExplorerBot
+- height_m: 1.75
 - turnaround_file: turnaround.png
 
 ## Pipeline Architecture & World Rules
